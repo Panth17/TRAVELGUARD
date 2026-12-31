@@ -1,0 +1,131 @@
+/* TRAVELGUARD application shell refinement — shared by dashboard and app preview routes. */
+.app-body { background: #F4F8FA; }
+.app-shell { grid-template-columns: var(--sidebar-w) minmax(0,1fr); }
+.app-sidebar { background: #FFFFFF; border-right-color: #DCE7EB; }
+.app-sidebar__head { min-height: 76px; border-bottom-color: #E7EEF0; }
+.app-sidebar .brand__name { color: var(--tg-ink); font-size: 1.12rem; font-weight: 800; letter-spacing: -.04em; }
+.app-sidebar .brand__name span { color: var(--tg-primary); }
+.app-sidebar__nav { padding: 1.15rem .8rem; }
+.app-nav { gap: .32rem; }
+.app-nav__link { min-height: 46px; border-radius: 10px; color: #536A77; font-size: .84rem; font-weight: 600; }
+.app-nav__link:hover { background: #F1F7F8; color: #123B4C; }
+.app-nav__link[aria-current="page"] { background: #E8F5F5; color: #0B6571; }
+.app-nav__link[aria-current="page"] .icon { color: var(--tg-primary); }
+.app-nav__link[aria-current="page"]::before { left: -12px; background: var(--tg-primary); }
+.app-sidebar__foot { border-top-color: #E7EEF0; }
+.app-topbar { min-height: 76px; border-bottom-color: #E1EAED; background: rgb(255 255 255 / .97); }
+.app-topbar__title { color: #153546; font-size: 1.08rem; font-weight: 800; letter-spacing: -.025em; }
+.breadcrumb ol { font-size: .68rem; }
+.app-search .input { min-height: 42px; border-radius: 10px; border-color: #E1EAED; background: #F7FAFB; font-size: .8rem; }
+.app-topbar__actions { gap: .65rem; }
+.app-main { padding: clamp(1.1rem,2.5vw,2.25rem) clamp(1rem,2.8vw,2.5rem) 3.5rem; }
+.app-user-btn { border-color: #E2EAED; border-radius: 12px; }
+.app-sidebar__collapse { border-color: #DDE8EB; color: #55707B; }
+.app-overlay { background: rgb(7 32 46 / .44); }
+
+.db { max-width: 1320px; gap: 1.35rem; }
+.db-notice { border: 1px solid #D4E8EB; border-radius: 11px; background: #EFF8F9; color: #355C68; padding: .9rem 1rem; font-size: .78rem; line-height: 1.6; }
+.db-welcome { align-items: center; padding: .4rem 0 .35rem; }
+.db-welcome h1 { font-size: clamp(1.65rem,1.2rem + 1.4vw,2.3rem); letter-spacing: -.045em; }
+.db-welcome p { color: #607581; font-size: .9rem; }
+.db-welcome__meta { gap: .65rem; }
+.db-date { padding: .45rem .75rem; border-color: #E0E9EC; border-radius: 9px; background: #fff; font-size: .75rem; }
+.db-stats { gap: .9rem; }
+.db-stats .stat-card { min-height: 124px; padding: 1.15rem; border: 1px solid #E1EAED; border-radius: 14px; background: #fff; box-shadow: 0 2px 7px rgb(20 43 59 / .035); transition: transform .22s ease, box-shadow .22s ease; }
+.db-stats .stat-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgb(20 43 59 / .08); }
+.db-stats .stat-card__icon { width: 42px; height: 42px; border-radius: 12px; background: #EAF6F7; color: #087F8C; }
+.db-stats .stat-card__label { color: #657C87; font-size: .71rem; font-weight: 700; }
+.db-stats .stat-card__value { color: #173748; font-size: 1.9rem; font-weight: 800; letter-spacing: -.045em; }
+.db-stats .stat-card__note { color: #82939B; font-size: .66rem; }
+.db-grid { gap: 1rem; }
+.db-card { border: 1px solid #E0E9EC; border-radius: 15px; background: #fff; box-shadow: 0 2px 8px rgb(20 43 59 / .035); }
+.db-card__head { align-items: center; margin-bottom: 1.2rem; }
+.db-card__head h2 { color: #173748; font-size: 1rem; font-weight: 800; }
+.db-card__head p { color: #71858F; font-size: .7rem; }
+.db-map { height: 400px; border-radius: 12px; border-color: #DCE7EA; }
+.db-map .leaflet-tile-pane { filter: saturate(.72) contrast(.96); opacity: .9; }
+.db-legend { gap: .55rem 1.1rem; font-size: .72rem; }
+.db-map__note { color: #758993; font-size: .68rem; line-height: 1.5; }
+.db-donut-layout { display: grid; gap: .7rem; }
+.db-donut { width: min(210px,100%); }
+.db-dist { gap: .75rem; }
+.db-dist li { font-size: .76rem; }
+.db-alert { grid-template-columns: 40px minmax(0,1fr) auto auto; gap: .85rem; padding: .9rem 0; }
+.db-alert__title { color: #1B3B4B; font-size: .78rem; }
+.db-alert__meta, .db-alert__time { font-size: .68rem; }
+.db-saved { gap: .95rem; }
+.db-thumb { width: 76px; border-radius: 9px; }
+.db-saved__name { font-size: .84rem; color: #1B3B4B; }
+.db-saved__score { font-size: .68rem; }
+.db-trips { gap: .75rem; }
+.db-trip { padding: 1rem; border-color: #E1EAED; border-radius: 12px; background: #F9FBFC; }
+.db-trip h3 { font-size: .88rem; }
+.db-trip__date { font-size: .75rem; }
+.db-footer { border-color: #E0E9EC; }
+
+@media (max-width: 1499.98px) {
+  .db-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 1023.98px) {
+  .app-main { padding: 1.1rem; }
+  .app-topbar { min-height: 68px; }
+}
+@media (max-width: 767.98px) {
+  .db-welcome { align-items: flex-start; flex-direction: column; }
+  .db-welcome__meta { flex-wrap: wrap; }
+  .db-alert { grid-template-columns: 38px minmax(0,1fr); }
+  .db-alert > .badge, .db-alert__time { grid-column: 2; justify-self: start; }
+}
+@media (max-width: 479.98px) {
+  .db-stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; }
+  .db-stats .stat-card { min-height: 116px; padding: .75rem; gap: .6rem; }
+  .db-stats .stat-card__icon { width: 34px; height: 34px; }
+  .db-stats .stat-card__label { font-size: .63rem; }
+  .db-stats .stat-card__value { font-size: 1.5rem; }
+  .db-card { padding: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .db-stats .stat-card { transition: none; }
+  .db-stats .stat-card:hover { transform: none; }
+}
+
+
+.db-activity-list { display: grid; gap: .12rem; margin: 0; padding: 0; list-style: none; }
+.db-activity-list li { display: grid; grid-template-columns: 38px minmax(0,1fr) auto; align-items: center; gap: .8rem; padding: .78rem 0; border-top: 1px solid #EDF2F3; }
+.db-activity-list li:first-child { border-top: 0; padding-top: 0; }
+.db-activity__icon { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 10px; background: #ECF7F8; color: var(--tg-primary); }
+.db-activity__icon svg { width: 18px; height: 18px; }
+.db-activity-list strong { display: block; color: #244452; font-size: .77rem; }
+.db-activity-list small { display: block; margin-top: .15rem; color: #7F9098; font-size: .66rem; }
+.db-activity-list time { color: #8A989E; font-size: .67rem; white-space: nowrap; }
+.db-shortcuts { display: grid; gap: .45rem; }
+.db-shortcuts a { display: grid; grid-template-columns: 26px minmax(0,1fr) 16px; align-items: center; gap: .65rem; padding: .7rem .6rem; border-radius: 10px; color: #254654; transition: background .2s ease, transform .2s ease; }
+.db-shortcuts a:hover { transform: translateX(2px); background: #F1F8F9; color: var(--tg-primary-deep); text-decoration: none; }
+.db-shortcuts a > svg:first-child { width: 20px; height: 20px; color: var(--tg-primary); }
+.db-shortcuts a > svg:last-child { width: 15px; height: 15px; color: #82939B; }
+.db-shortcuts strong { display: block; font-size: .76rem; }
+.db-shortcuts small { display: block; margin-top: .1rem; color: #82929A; font-size: .65rem; }
+@media (max-width: 767.98px) {
+  .db-activity-list li { grid-template-columns: 36px minmax(0,1fr); }
+  .db-activity-list time { grid-column: 2; }
+}
+
+
+@media (max-width: 767.98px) {
+  .app-topbar { gap:.55rem; }
+  .app-topbar .breadcrumb { display:none; }
+  .app-topbar__heading { min-width:0; }
+  .app-topbar__title { font-size:.98rem; letter-spacing:-.02em; }
+  .app-topbar__actions { gap:.35rem; }
+  .app-user-btn { gap:.25rem; min-width:40px; justify-content:center; padding-inline:.3rem; }
+  .app-user-btn > .icon { display:none; }
+}
+
+
+/* The application shell must collapse to one column below tablet width.
+   This override follows the desktop refresh rule so the mobile drawer does not reserve a sidebar column. */
+@media (max-width: 1023.98px) {
+  .app-shell,
+  .app-shell.is-collapsed { grid-template-columns:minmax(0,1fr); }
+  .app-content { grid-column:1; }
+}

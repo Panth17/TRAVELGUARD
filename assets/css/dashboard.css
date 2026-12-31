@@ -1,0 +1,162 @@
+/* ==========================================================================
+   TRAVELGUARD - dashboard.css  (Phase 2C)
+   Dashboard preview widgets: welcome row, statistic cards, map, risk
+   distribution, alerts, saved destinations, upcoming trips and footer.
+   All content on this page is DEMO data. Requires app.css (shell) and the shared design tokens.
+   ========================================================================== */
+
+.db { display: grid; gap: var(--space-6); max-width: 1320px; margin-inline: auto; }
+
+.db-notice { display: flex; align-items: flex-start; gap: var(--space-3); margin: 0; }
+.db-notice .icon { margin-top: .15rem; color: var(--color-primary); }
+
+/* ---------- Welcome ------------------------------------------------------ */
+.db-welcome { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
+.db-welcome h1 { margin: 0 0 var(--space-1); font-size: var(--text-3xl); font-weight: 700; letter-spacing: -.03em; }
+.db-welcome p { margin: 0; color: var(--color-text-2); }
+.db-welcome__meta { display: flex; align-items: center; gap: var(--space-3); color: var(--color-text-2); font-size: var(--text-sm); }
+.db-date { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface); }
+
+.db-stats { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); margin: 0; padding: 0; }
+
+/* ---------- Grid + cards ------------------------------------------------- */
+.db-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-5); }
+.db-col-8 { grid-column: span 8; }
+.db-col-4 { grid-column: span 4; }
+.db-col-12 { grid-column: span 12; }
+
+.db-card { display: flex; flex-direction: column; min-width: 0; padding: var(--space-6); }
+.db-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+.db-card__head h2 { margin: 0; font-size: var(--text-lg); font-weight: 700; letter-spacing: -.01em; }
+.db-card__head p { margin: .15rem 0 0; font-size: var(--text-xs); color: var(--color-muted); }
+
+/* ---------- Map ---------------------------------------------------------- */
+.db-map {
+  height: 380px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--tint-accent);
+}
+.db-map:focus-visible { outline-offset: 3px; }
+.db-map.leaflet-container { font-family: var(--font); background: var(--tint-accent); }
+.db-map .leaflet-tile-pane { filter: grayscale(.55) saturate(.8) contrast(.96); opacity: .85; }
+.db-map .leaflet-pane svg { max-width: none !important; max-height: none !important; }  /* our global svg reset would collapse the land pane */
+.db-map .leaflet-control-attribution { font-size: .6875rem; }
+.db-map .leaflet-popup-content-wrapper { border-radius: var(--radius-sm); box-shadow: var(--shadow-md); color: var(--color-text); }
+.db-map .leaflet-popup-content { margin: .7rem .9rem; font-size: var(--text-sm); line-height: 1.4; }
+.db-map .leaflet-popup-content strong { display: block; }
+.db-map .leaflet-popup-content span { color: var(--color-text-2); }
+.db-map .leaflet-bar a { color: var(--color-text); }
+
+.map-dot-wrap { background: none; border: 0; }
+.map-dot { display: block; width: 18px; height: 18px; border: 3px solid var(--color-surface); border-radius: 50%; box-shadow: 0 1px 4px rgb(20 43 59 / .35); transition: transform var(--dur) var(--ease-out); }
+.leaflet-marker-icon:hover .map-dot,
+.leaflet-marker-icon:focus-visible .map-dot { transform: scale(1.25); }
+.leaflet-marker-icon:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 50%; }
+.map-dot--low { background: var(--risk-low); }
+.map-dot--moderate { background: var(--risk-moderate); }
+.map-dot--high { background: var(--risk-high); }
+.map-dot--critical { background: var(--risk-critical); }
+
+.db-map__note { margin: var(--space-3) 0 0; font-size: var(--text-xs); color: var(--color-muted); }
+
+.db-legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: var(--space-4) 0 0; padding: 0; font-size: var(--text-sm); color: var(--color-text-2); }
+.db-legend li { display: inline-flex; align-items: center; gap: .45rem; }
+.db-swatch { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.db-swatch--low { background: var(--risk-low); }
+.db-swatch--moderate { background: var(--risk-moderate); }
+.db-swatch--high { background: var(--risk-high); }
+.db-swatch--critical { background: var(--risk-critical); }
+
+.db-details { margin-top: var(--space-4); font-size: var(--text-sm); }
+.db-details summary { cursor: pointer; font-weight: 600; color: var(--color-primary); }
+.db-details ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2) var(--space-6); margin: var(--space-3) 0 0; padding: 0; color: var(--color-text-2); }
+
+/* ---------- Risk distribution -------------------------------------------- */
+.db-donut { position: relative; width: min(220px, 100%); aspect-ratio: 1; margin: 0 auto var(--space-5); }
+.db-donut canvas { position: relative; z-index: 1; }
+.db-donut__center { position: absolute; inset: 0; z-index: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.db-donut__center strong { display: block; font-size: var(--text-stat); line-height: 1; font-variant-numeric: tabular-nums; }
+.db-donut__center span { font-size: var(--text-xs); color: var(--color-muted); }
+
+.db-dist { list-style: none; display: grid; gap: var(--space-3); margin: 0; padding: 0; }
+.db-dist li { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-sm); color: var(--color-text-2); }
+.db-dist__name { flex: 1; }
+.db-dist__count { font-weight: 600; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.db-dist__pct { width: 3.2rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--color-muted); }
+
+/* ---------- Alerts ------------------------------------------------------- */
+.db-alerts { list-style: none; margin: 0; padding: 0; }
+.db-alert { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-4); padding: var(--space-4) 0; border-top: 1px solid var(--color-border); }
+.db-alert:first-child { border-top: 0; padding-top: 0; }
+.db-alert:last-child { padding-bottom: 0; }
+.db-alert__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-sm); background: var(--tint-primary); color: var(--color-primary); }
+.db-alert__title { margin: 0; font-size: var(--text-sm); font-weight: 600; line-height: 1.35; }
+.db-alert__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .6rem; margin: .1rem 0 0; font-size: var(--text-xs); color: var(--color-muted); }
+.db-alert__meta span { display: inline-flex; align-items: center; gap: .3rem; }
+.db-alert__meta .icon { width: .85rem; height: .85rem; }
+.db-alert__time { font-size: var(--text-xs); color: var(--color-muted); white-space: nowrap; }
+
+/* ---------- Saved destinations ------------------------------------------- */
+.db-saved { list-style: none; display: grid; gap: var(--space-4); margin: 0; padding: 0; }
+.db-saved li { display: flex; align-items: center; gap: var(--space-4); }
+.db-thumb { position: relative; flex: none; display: grid; place-items: center; width: 84px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-sm); background: var(--tint-accent); color: var(--color-primary); }
+.db-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.db-thumb--fallback { background: var(--tint-primary); }
+.db-saved__body { flex: 1; min-width: 0; }
+.db-saved__name { margin: 0; font-size: var(--text-base); font-weight: 600; line-height: 1.3; }
+.db-saved__country { margin: 0; font-size: var(--text-xs); color: var(--color-muted); }
+.db-saved__score { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; font-size: var(--text-xs); color: var(--color-text-2); }
+.db-saved__score strong { font-size: var(--text-lg); color: var(--color-text); font-variant-numeric: tabular-nums; line-height: 1; }
+
+/* ---------- Upcoming trips ------------------------------------------------ */
+.db-trips { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin: 0; padding: 0; }
+.db-trip { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
+.db-trip__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.db-trip h3 { margin: 0; font-size: var(--text-base); font-weight: 600; }
+.db-trip__country { margin: .1rem 0 0; font-size: var(--text-xs); color: var(--color-muted); }
+.db-trip__date { display: flex; align-items: center; gap: .45rem; margin: 0; font-size: var(--text-sm); color: var(--color-text-2); }
+.db-trip__date .icon { color: var(--color-primary); }
+
+/* ---------- Fallbacks (library missing or JavaScript off) ---------------- */
+.db-fallback { display: none; margin: 0; padding: var(--space-5); border: 1px dashed var(--color-border); border-radius: var(--radius); background: var(--color-bg); color: var(--color-text-2); font-size: var(--text-sm); }
+html:not(.js) .db-fallback,
+.db-fallback.is-visible { display: block; }
+html:not(.js) .db-map,
+html:not(.js) .db-donut__canvas { display: none; }
+
+/* ---------- Dashboard footer ---------------------------------------------- */
+.db-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6); margin-top: var(--space-4); padding-top: var(--space-5); border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: var(--text-xs); }
+.db-footer ul { list-style: none; display: flex; gap: var(--space-5); margin: 0; padding: 0; }
+.db-footer a { color: var(--color-text-2); }
+.db-footer a[data-soon] { cursor: default; }
+
+/* ---------- Responsive --------------------------------------------------- */
+@media (max-width: 1279.98px) {
+  .db-col-8,
+  .db-col-4 { grid-column: span 12; }
+  .db-donut-layout { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-8); }
+  .db-donut-layout .db-donut { margin: 0; width: 200px; }
+  .db-trips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1499.98px) {
+  .db-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767.98px) {
+  .db-map { height: 300px; }
+  .db-donut-layout { grid-template-columns: 1fr; }
+  .db-donut-layout .db-donut { margin: 0 auto; }
+  .db-details ul { grid-template-columns: 1fr; }
+  .db-trips { grid-template-columns: 1fr; }
+  .db-alert { grid-template-columns: 40px minmax(0, 1fr); row-gap: var(--space-2); }
+  .db-alert > .badge { grid-column: 2; justify-self: start; }
+  .db-alert__time { grid-column: 2; }
+}
+
+@media (max-width: 479.98px) {
+  .db-stats { grid-template-columns: 1fr; }
+  .db-card { padding: var(--space-5); }
+}

@@ -1,0 +1,83 @@
+/* ==========================================================================
+   TRAVELGUARD - components-page.css  (Phase 2D)
+   Layout for the component library page (components.php) only: contents list,
+   specimen panels and documentation text. The components themselves are styled
+   in components.css. Class prefix: cl-
+   ========================================================================== */
+
+.cl-hero { padding: clamp(2rem, 5vw, 3.5rem) 0 var(--space-6); }
+.cl-hero h1 { margin: var(--space-4) 0 var(--space-3); }
+.cl-hero .text-lead { max-width: 62ch; }
+.cl-notice { display: flex; align-items: flex-start; gap: var(--space-3); max-width: 62ch; }
+.cl-notice .icon { margin-top: .15rem; color: var(--color-primary); }
+
+/* ---------- Page layout ---------- */
+.cl { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: var(--space-10); align-items: start; }
+.cl-main { min-width: 0; }
+
+.cl-toc { position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+.cl-toc__title { margin: 0 0 var(--space-3); font-size: var(--text-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-2); }
+.cl-toc ol { list-style: none; display: grid; gap: 2px; margin: 0; padding: 0; border-left: 1px solid var(--color-border); }
+.cl-toc a {
+  display: block; margin-left: -1px; padding: .4rem .9rem;
+  border-left: 2px solid transparent;
+  color: var(--color-text-2); font-size: var(--text-sm); font-weight: 500;
+  transition: color var(--dur-fast), border-color var(--dur-fast), background-color var(--dur-fast);
+}
+.cl-toc a:hover { color: var(--color-text); text-decoration: none; }
+.cl-toc a[aria-current] { border-left-color: var(--color-primary); color: var(--color-primary); font-weight: 600; }
+
+/* ---------- Sections ---------- */
+.cl-section { padding: var(--space-10) 0; border-top: 1px solid var(--color-border); }
+.cl-section:first-child { padding-top: 0; border-top: 0; }
+.cl-section h2 { margin: 0 0 var(--space-2); font-size: var(--text-2xl); }
+.cl-intro { max-width: 70ch; margin: 0 0 var(--space-6); color: var(--color-text-2); }
+.cl-classes { margin: var(--space-4) 0 0; font-size: var(--text-xs); color: var(--color-muted); line-height: 2; }
+.cl-classes code { margin-right: .25rem; color: var(--color-text-2); }
+.cl-note { margin: var(--space-3) 0 0; font-size: var(--text-xs); color: var(--color-muted); }
+
+.cl-specimen { padding: var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface); }
+.cl-specimen--menus { min-height: 24rem; }
+.cl-label { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-5) 0 var(--space-3); font-size: var(--text-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-2); }
+.cl-specimen > .cl-label:first-child,
+.cl-specimen > .cl-label:first-of-type { margin-top: 0; }
+.cl-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.cl-row--end { justify-content: flex-end; margin: var(--space-4) 0 0; }
+.cl-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); align-items: start; }
+.cl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: var(--space-5); align-items: start; }
+.cl-gap { margin-top: var(--space-5); }
+.cl-gap-lg { margin-top: var(--space-6); }
+.cl-narrow { max-width: 420px; }
+.stack-form { display: grid; gap: var(--space-4); }
+
+.cl-scroll { overflow-x: auto; }
+.cl-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.cl-table th,
+.cl-table td { padding: .6rem .75rem; border-bottom: 1px solid var(--color-border); text-align: left; white-space: nowrap; }
+.cl-table thead th { font-size: var(--text-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-2); }
+.cl-table tbody th { font-weight: 600; }
+.cl-table tbody tr:last-child th,
+.cl-table tbody tr:last-child td { border-bottom: 0; }
+
+.cl-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-2) var(--space-4); margin: var(--space-4) 0 0; padding: 0; }
+.cl-list li { display: flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: var(--text-sm); color: var(--color-text-2); }
+.cl-list li[hidden] { display: none; }
+.cl-list .icon { color: var(--color-primary); }
+[data-filter-empty][hidden] { display: none; }
+[data-filter-empty] { margin-top: var(--space-4); }
+
+.tt-term { border-bottom: 1px dotted var(--color-text-2); color: var(--color-text); font-size: var(--text-sm); cursor: help; }
+
+@media (max-width: 1023.98px) {
+  .cl { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .cl-toc { position: static; }
+  .cl-toc ol { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: var(--space-2); border-left: 0; scrollbar-width: thin; }
+  .cl-toc a { margin: 0; padding: .45rem .9rem; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface); white-space: nowrap; }
+  .cl-toc a[aria-current] { border-color: var(--color-primary); background: var(--tint-primary); }
+  .cl-two { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 620px) {
+  .cl-specimen { padding: var(--space-4); }
+  .cl-specimen--menus { min-height: 22rem; }
+}

@@ -1,0 +1,21 @@
+TRAVELGUARD Phase 4 file manifest
+
+Changed / added files:
+- api/workspace.php
+- api/notifications.php
+- profile.php
+- notifications.php
+- assets/css/profile.css
+- assets/js/profile.js
+- assets/js/notifications.js
+- includes/app-sidebar.php
+- includes/nav-config.php
+- dashboard.php
+- tests/phase4-workspace-static-test.php
+- PHASE-4-IMPLEMENTATION-REPORT.md
+- PHASE-4-TEST-REPORT.md
+- PHASE-4-INSTALLATION-GUIDE.md
+- PHASE-4-ROLLBACK-GUIDE.md
+- PHASE-4-FILE-MANIFEST.txt
+
+No Phase 4 migration added. Existing migrations 001–012 retained unchanged.

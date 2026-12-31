@@ -1,0 +1,17 @@
+TRAVELGUARD local travel asset notes
+===================================
+
+Raster photo slots (all stored locally; no external hotlinks):
+
+- hero.jpg — retained existing AI-generated alpine travel hero image. It was not modified during this polish pass.
+- tokyo.jpg — standalone AI-generated, photo-style Tokyo skyline image featuring Tokyo Tower and Mount Fuji.
+- bali.jpg — AI-generated photo-style concept crop showing Balinese temple architecture and a tropical mountain/lake setting.
+- london.jpg — AI-generated photo-style concept crop showing Westminster/Big Ben and the London skyline.
+- singapore.jpg — AI-generated photo-style concept crop featuring Marina Bay Sands and the waterfront.
+- dubai.jpg — AI-generated photo-style concept crop featuring Burj Khalifa and the modern skyline.
+- travel-info.jpg — retained AI-generated editorial travel image.
+- fallback.svg — local vector fallback for a missing or unreadable travel image.
+
+The five destination assets are locally stored and designed to read clearly as destination cues at card size. They are AI-generated/concept assets, not documentary photographs, not verified location evidence, and not live imagery. The four non-Tokyo destination crops were derived from a generated visual concept and should be replaced by licensed original photos before a commercial/public launch if documentary photography is required.
+
+No third-party photo hotlinks or external image dependencies are used by the destination cards. Image alt text is defined in `includes/public-data.php`. A local failure fallback is wired by `assets/js/image-fallback.js`.

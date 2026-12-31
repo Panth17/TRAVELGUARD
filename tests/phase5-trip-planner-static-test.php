@@ -1,0 +1,22 @@
+<?php
+declare(strict_types=1);
+$root=dirname(__DIR__);$checks=0;$fail=0;
+$assert=static function(bool $ok,string $name)use(&$checks,&$fail):void{$checks++;if(!$ok){$fail++;echo "FAIL {$name}\n";}};
+$m=file_get_contents($root.'/database/migrations/013_phase5_advanced_trip_planner.sql');
+$a=file_get_contents($root.'/api/trip-planner.php');
+$p=file_get_contents($root.'/trip-planner.php');
+$j=file_get_contents($root.'/assets/js/trip-planner.js');
+$n=file_get_contents($root.'/includes/nav-config.php');
+$assert(str_contains($m,'budget_amount')&&str_contains($m,'travel_mode'),'trip budget and travel mode migration');
+$assert(str_contains($m,'planned_visit_date')&&str_contains($m,'activity_title')&&str_contains($m,'estimated_cost'),'itinerary stop fields migration');
+$assert(str_contains($a,'tg_require_user()')&&str_contains($a,'tg_require_csrf()'),'authentication and CSRF enforcement');
+$assert(str_contains($a,'WHERE t.user_id=:uid')&&str_contains($a,'WHERE id=:id AND user_id=:uid'),'user-scoped trip access');
+$assert(str_contains($a,"'add_stop'")&&str_contains($a,"'update_stop'")&&str_contains($a,"'delete_stop'")&&str_contains($a,"'delete_trip'"),'itinerary stop actions');
+$assert(str_contains($a,'date_outside_trip')&&str_contains($a,'destination_unavailable'),'date and destination validation');
+$assert(str_contains($a,'UPDATE trip_destinations SET planned_visit_date=:date')&&str_contains($a,'tripRange')&&str_contains($a,'start_date')&&str_contains($a,'end_date'),'edited stop date remains within owning trip range');
+$assert(str_contains($a,'currency=:currency')&&str_contains($a,'9999999999'),'edited stop currency and budget validation');
+$assert(str_contains($p,'tp-trip-form')&&str_contains($p,'tp-stop-form'),'trip and stop forms rendered');
+$assert(str_contains($j,'api/trip-planner.php')&&str_contains($j,'data-edit-trip'),'frontend API and edit interaction');
+$assert(str_contains($j,'data-edit-stop')&&str_contains($j,"'update_stop'")&&str_contains($p,'tp-cancel-stop-edit'),'frontend itinerary stop edit workflow');
+$assert(str_contains($n,"url('trip-planner.php')"),'workspace navigation points to trip planner');
+echo "Phase 5 static: ".($checks-$fail)." passed, {$fail} failed\n";exit($fail?1:0);

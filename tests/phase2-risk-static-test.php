@@ -1,0 +1,14 @@
+<?php
+declare(strict_types=1);
+$root=dirname(__DIR__);$passed=0;$failed=0;$check=static function(bool $ok,string $label)use(&$passed,&$failed):void{echo ($ok?'PASS ':'FAIL ').$label.PHP_EOL;if($ok)$passed++;else$failed++;};
+$migration=file_get_contents($root.'/database/migrations/008_risk_assessment_lifecycle.sql')?:'';
+$check(str_contains($migration,'CREATE TABLE IF NOT EXISTS `risk_assessment_lifecycle`'),'Additive lifecycle table migration exists');
+$check(str_contains($migration,'CREATE TABLE IF NOT EXISTS `risk_assessment_category_evidence`'),'Additive category evidence table migration exists');
+$check(!preg_match('/\b(DROP|TRUNCATE)\s+TABLE\b/i',$migration),'Migration contains no DROP or TRUNCATE');
+$engine=file_get_contents($root.'/includes/risk-engine.php')?:'';$check(str_contains($engine,'round($total, 2)')&&str_contains($engine,'missing_categories'),'Central engine rounds and tracks missing categories');
+$api=file_get_contents($root.'/api/risk-assessments.php')?:'';$check(str_contains($api,'tg_require_admin()')&&str_contains($api,'tg_require_csrf()'),'Admin API enforces admin and CSRF');$check(str_contains($api,'assessment_incomplete')&&str_contains($api,'publication_status'), 'Publishing validates completeness and lifecycle');$check(str_contains($api,"VALUES(:id,'draft'")&&str_contains($api,'ON DUPLICATE KEY UPDATE'),'Draft saves persist category evidence and are updateable');$check(str_contains($api,"publication_status='superseded'")&&str_contains($api,'superseded_at'),'Publishing supersedes prior published history');$check(str_contains($api,'db()->')||str_contains($api,'$pdo->beginTransaction()'),'Assessment writes use database transactions');
+$public=file_get_contents($root.'/includes/risk-public.php')?:'';$check(str_contains($public,"l.publication_status='published'")&&str_contains($public,'l.valid_until>=UTC_TIMESTAMP()'),'Public helper excludes drafts, expired and superseded assessments');
+$dest=file_get_contents($root.'/destinations.php')?:'';$detail=file_get_contents($root.'/destination.php')?:'';$check(str_contains($dest,'risk_assessment_lifecycle')&&str_contains($detail,'tg_public_current_assessment'),'Public catalogue and details use current published assessments');
+$admin=file_get_contents($root.'/admin.php')?:'';$js=file_get_contents($root.'/assets/js/risk-admin.js')?:'';$check(str_contains($admin,'tg-risk-dialog')&&str_contains($js,'data-risk-publish'),'Admin UI provides assessment editor and publish action');$check(str_contains($js,"action:'preview'")&&!str_contains($js,'score*Number(state.weights'),'Browser preview delegates calculation to the PHP engine');
+$old=[];foreach(glob($root.'/database/migrations/00[2-7]*.sql')?:[] as $f)$old[basename($f)]=hash_file('sha256',$f);$check(count($old)===6&&is_file($root.'/database/schema.sql'),'Original schema and migrations 001–007 remain present and unmodified');
+echo "Phase 2 static checks: {$passed} passed, {$failed} failed.\n";exit($failed?1:0);

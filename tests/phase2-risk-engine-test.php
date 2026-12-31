@@ -1,0 +1,22 @@
+<?php
+declare(strict_types=1);
+define('BASE_PATH', dirname(__DIR__));
+require BASE_PATH.'/includes/risk-engine.php';
+require BASE_PATH.'/includes/risk-public.php';
+$passed=0;$failed=0;
+$check=static function(bool $ok,string $label)use(&$passed,&$failed):void{echo ($ok?'PASS ':'FAIL ').$label.PHP_EOL;if($ok)$passed++;else$failed++;};
+$weights=tg_risk_config()['weights'];$check(array_sum($weights)===1.0,'Risk weights sum to exactly 100%');
+$zero=tg_weighted_risk_assessment(['weather'=>0,'health'=>0,'political'=>0,'disaster'=>0]);$check($zero['status']==='complete'&&$zero['overall_score']===0.0&&$zero['risk_level']==='low','All zero scores produce complete Low 0.00');
+$hundred=tg_weighted_risk_assessment(['weather'=>100,'health'=>100,'political'=>100,'disaster'=>100]);$check($hundred['overall_score']===100.0&&$hundred['risk_level']==='critical','All 100 scores produce Critical 100.00');
+$fifty=tg_weighted_risk_assessment(['weather'=>50,'health'=>50,'political'=>50,'disaster'=>50]);$check($fifty['overall_score']===50.0&&$fifty['risk_level']==='moderate','All 50 scores produce Moderate 50.00');
+$mixed=tg_weighted_risk_assessment(['weather'=>30,'health'=>20,'political'=>60,'disaster'=>80]);$check($mixed['overall_score']===45.0&&$mixed['risk_level']==='moderate','Different category scores use fixed weighted formula (45.00)');
+$missing=tg_weighted_risk_assessment(['weather'=>10,'health'=>null,'political'=>10,'disaster'=>10]);$check($missing['status']==='incomplete'&&$missing['overall_score']===null&&in_array('health',$missing['missing_categories'],true),'Missing category never becomes zero or yields an overall score');
+$negative=tg_weighted_risk_assessment(['weather'=>-1,'health'=>10,'political'=>10,'disaster'=>10]);$check(in_array('weather',$negative['invalid_categories'],true)&&$negative['overall_score']===null,'Negative score is rejected');
+$over=tg_weighted_risk_assessment(['weather'=>101,'health'=>10,'political'=>10,'disaster'=>10]);$check(in_array('weather',$over['invalid_categories'],true)&&$over['overall_score']===null,'Score above 100 is rejected');
+$allUnavailable=tg_weighted_risk_assessment(['weather'=>null,'health'=>null,'political'=>null,'disaster'=>null],['weather'=>'unavailable','health'=>'unavailable','political'=>'unavailable','disaster'=>'unavailable']);$check($allUnavailable['status']==='unavailable'&&$allUnavailable['overall_score']===null,'All unavailable categories produce Unavailable, not zero');
+foreach([[25,'low'],[26,'moderate'],[50,'moderate'],[51,'high'],[75,'high'],[76,'critical']] as [$score,$expected])$check(tg_risk_level((float)$score)===$expected,"Risk boundary {$score} maps to {$expected}");
+$rows=[];foreach(['weather','health','political','disaster'] as $code)$rows[]=['code'=>$code,'score'=>40,'data_status'=>'available','explanation'=>'Reviewed evidence','source_name'=>'Official source','source_url'=>'https://example.org/source'];$complete=tg_assessment_completeness($rows);$check($complete['status']==='complete'&&$complete['complete_categories']===4,'All four sourced and explained categories are complete');
+$rows[2]['source_name']='';$incomplete=tg_assessment_completeness($rows);$check($incomplete['status']==='incomplete'&&$incomplete['overall_score']===null,'Missing source attribution prevents completion');
+$rows[2]['source_name']='Official source';$rows[0]['data_status']='stale';$stale=tg_assessment_completeness($rows);$check($stale['status']==='incomplete'&&$stale['overall_score']===null,'Stale category data prevents completion');
+$now=new DateTimeImmutable('2026-12-20 12:00:00',new DateTimeZone('UTC'));$base=['assessment_status'=>'complete','publication_status'=>'published','valid_until'=>'2026-12-20 12:00:00'];$check(tg_risk_assessment_is_current($base,$now),'Assessment is current through its exact expiry timestamp');$base['valid_until']='2026-12-20 11:59:59';$check(!tg_risk_assessment_is_current($base,$now),'Expired assessment is not current');$base['valid_until']=null;$base['publication_status']='superseded';$check(!tg_risk_assessment_is_current($base,$now),'Superseded assessment is not current');$base['publication_status']='draft';$check(!tg_risk_assessment_is_current($base,$now),'Draft assessment is not current');
+echo "Phase 2 risk engine tests: {$passed} passed, {$failed} failed.\n";exit($failed?1:0);

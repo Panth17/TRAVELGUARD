@@ -1,0 +1,277 @@
+/* ==========================================================================
+   TRAVELGUARD - design-system.css  (Phase 2A)
+   Design tokens, reset, base typography and utilities.
+   Load order: design-system.css -> components.css -> main.css
+   Every colour in the application comes from the tokens below.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand ---------------------------------------------------------- */
+  --color-primary: #087F8C;
+  --color-secondary: #164E63;
+  --color-accent: #38BFC3;
+
+  /* ---- Surfaces ------------------------------------------------------- */
+  --color-bg: #F7FAFC;
+  --color-bg-alt: #EFF5F7;
+  --color-surface: #FFFFFF;
+
+  /* ---- Text ----------------------------------------------------------- */
+  --color-text: #142B3B;
+  --color-text-2: #475569;
+  --color-muted: #64748B;
+
+  /* ---- Lines ---------------------------------------------------------- */
+  --color-border: #E2E8F0;
+
+  /* ---- Risk classification -------------------------------------------- */
+  --risk-low: #16A36A;
+  --risk-moderate: #E5A323;
+  --risk-high: #EA8735;
+  --risk-critical: #DC4545;
+
+  /* ---- Tints: the same brand/risk colours at low opacity --------------- */
+  --tint-primary: rgb(8 127 140 / .10);
+  --tint-accent: rgb(56 191 195 / .16);
+  --tint-low: rgb(22 163 106 / .12);
+  --tint-moderate: rgb(229 163 35 / .16);
+  --tint-high: rgb(234 135 53 / .14);
+  --tint-critical: rgb(220 69 69 / .12);
+
+  /* ---- Readable text on tints (fallback: main text colour) ------------- */
+  --ink-low: var(--color-text);
+  --ink-moderate: var(--color-text);
+  --ink-high: var(--color-text);
+  --ink-critical: var(--color-text);
+  --danger-solid: var(--risk-critical);
+
+  /* ---- Typography ----------------------------------------------------- */
+  --font: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: clamp(1.375rem, 1.15rem + .9vw, 1.75rem);   /* card / panel heading */
+  --text-3xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);     /* section heading */
+  --text-4xl: clamp(2.125rem, 1.5rem + 2.4vw, 3.25rem);   /* page heading */
+  --text-hero: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);      /* hero heading */
+  --text-stat: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);    /* numeric statistics */
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.35;
+  --leading-base: 1.6;
+
+  /* ---- Spacing (4px base) --------------------------------------------- */
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --section-y: clamp(3.5rem, 7vw, 6rem);
+
+  /* ---- Radius --------------------------------------------------------- */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows (tinted with the main text colour) ---------------------- */
+  --shadow-xs: 0 1px 2px rgb(20 43 59 / .06);
+  --shadow-sm: 0 1px 3px rgb(20 43 59 / .08), 0 1px 2px rgb(20 43 59 / .04);
+  --shadow-md: 0 8px 24px -8px rgb(20 43 59 / .14);
+  --shadow-lg: 0 24px 48px -16px rgb(20 43 59 / .20);
+  --focus-ring: 0 0 0 3px rgb(8 127 140 / .28);
+
+  /* ---- Product design aliases (Premium Travel-Tech foundation) -------- */
+  --tg-primary: var(--color-primary);
+  --tg-primary-deep: var(--color-secondary);
+  --tg-accent: var(--color-accent);
+  --tg-canvas: var(--color-bg);
+  --tg-canvas-muted: var(--color-bg-alt);
+  --tg-surface: var(--color-surface);
+  --tg-ink: var(--color-text);
+  --tg-ink-soft: var(--color-text-2);
+  --tg-ink-muted: var(--color-muted);
+  --tg-line: var(--color-border);
+  --tg-success: var(--risk-low);
+  --tg-warning: var(--risk-moderate);
+  --tg-danger: var(--risk-critical);
+  --tg-focus: var(--focus-ring);
+  --tg-card-radius: 14px;
+  --tg-control-radius: 10px;
+  --tg-content-width: 1280px;
+  --tg-motion-standard: 220ms;
+  --tg-motion-emphasis: 420ms;
+
+  /* ---- Layout --------------------------------------------------------- */
+  --container: 1200px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --header-h: 72px;
+  --sidebar-w: 288px;
+  --sidebar-w-collapsed: 76px;
+
+  /* ---- Stacking ------------------------------------------------------- */
+  --z-header: 50;
+  --z-overlay: 90;
+  --z-drawer: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+
+  /* ---- Motion --------------------------------------------------------- */
+  --ease-out: cubic-bezier(.22, .8, .3, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-fast: .15s;
+  --dur: .25s;
+  --dur-slow: .5s;
+}
+
+/* Darker text shades derived from the risk colours, for small labels on tints. */
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --ink-low: color-mix(in srgb, var(--risk-low) 55%, var(--color-text));
+    --ink-moderate: color-mix(in srgb, var(--risk-moderate) 45%, var(--color-text));
+    --ink-high: color-mix(in srgb, var(--risk-high) 55%, var(--color-text));
+    --ink-critical: color-mix(in srgb, var(--risk-critical) 55%, var(--color-text));
+    --danger-solid: color-mix(in srgb, var(--risk-critical) 88%, var(--color-text));   /* white text on it passes 4.5:1 */
+  }
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+          text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: var(--leading-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+main { flex: 1 0 auto; display: block; }
+
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+ul, ol { margin: 0; padding: 0; }
+p { margin: 0 0 1em; }
+
+hr { border: 0; border-top: 1px solid var(--color-border); margin: var(--space-8) 0; }
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 .5em;
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: -.02em;
+  color: var(--color-text);
+}
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-xl); letter-spacing: -.01em; line-height: var(--leading-snug); font-weight: 600; }
+h4 { font-size: var(--text-lg); letter-spacing: -.01em; line-height: var(--leading-snug); font-weight: 600; }
+h5, h6 { font-size: var(--text-base); letter-spacing: 0; font-weight: 600; }
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  text-underline-offset: .2em;
+}
+a:hover { text-decoration: underline; }
+
+strong, b { font-weight: 600; }
+small { font-size: var(--text-sm); }
+
+code, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: .875em;
+  padding: .1em .4em;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+}
+
+::selection { background: var(--tint-accent); }
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;   /* the outline follows each element's own border-radius */
+}
+
+/* ==========================================================================
+   Typographic utilities
+   ========================================================================== */
+.text-hero { font-size: var(--text-hero); line-height: var(--leading-tight); letter-spacing: -.03em; font-weight: 700; }
+.text-lead { font-size: var(--text-lg); line-height: 1.65; color: var(--color-text-2); }
+.text-sm { font-size: var(--text-sm); }
+.text-xs { font-size: var(--text-xs); }
+.text-stat { font-size: var(--text-stat); font-weight: 700; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.text-label { font-size: var(--text-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
+.text-2 { color: var(--color-text-2); }
+.text-muted { color: var(--color-muted); }
+.text-primary { color: var(--color-primary); }
+.text-accent { color: var(--color-primary); } /* teal highlight used inside headings */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   Layout utilities
+   ========================================================================== */
+.container {
+  width: min(var(--container), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
